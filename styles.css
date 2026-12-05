@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Kai Wu — Classic Academic Researcher Homepage
+   Clean AcadHomepage / Minimal-Mistakes layout with refined typography
+   ========================================================================== */
+
+:root {
+  --bg: #FFFFFF;
+  --ink: #22262A;
+  --ink-2: #495057;
+  --ink-3: #6C757D;
+  --line: #E8ECEF;
+  --link: #224B8D;
+  --link-hover: #143263;
+  --badge: #1E3A5F;
+  --badge-alt: #0F6A57;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.2px;
+  line-height: 1.72;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: rgba(34, 75, 141, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+button { font: inherit; }
+
+/* ---------- Sticky Top Navigation ---------- */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topnav-inner {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav-brand {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: #343A40;
+  text-decoration: none;
+  margin-right: 10px;
+}
+.nav-brand:hover { color: #111; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.nav-links a {
+  color: #5C646D;
+  font-size: 14.5px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.nav-links a:hover { color: #111; }
+
+.lang-switch {
+  margin-left: auto;
+  border: 1px solid #DDE2E7;
+  background: #F8F9FA;
+  color: #495057;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.lang-switch:hover {
+  border-color: var(--link);
+  color: var(--link);
+  background: #FFFFFF;
+}
+
+/* ---------- Main Two-Column Page Layout ---------- */
+.page-wrap {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 38px 0 64px;
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 54px;
+  align-items: start;
+}
+
+/* ---------- Sticky Left Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 86px;
+}
+
+.avatar-wrap {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid #E2E7EC;
+  background: #F5F7FA;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-empty {
+  color: #B4BEC9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-name {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #22262A;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.profile-cn {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.profile-affil {
+  margin: 0 0 14px;
+  font-size: 14.2px;
+  color: var(--ink-2);
+}
+.profile-bio {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.profile-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.8px;
+  color: var(--ink-2);
+}
+.profile-links li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.profile-links svg {
+  color: #3D434A;
+  flex-shrink: 0;
+}
+.profile-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.profile-links a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+.copy-mini {
+  border: 1px solid #DFE4EA;
+  background: #F8F9FA;
+  color: var(--ink-3);
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.copy-mini:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+/* ---------- Right Content Column ---------- */
+.content {
+  min-width: 0;
+}
+
+.sec {
+  padding-bottom: 28px;
+  margin-bottom: 26px;
+  scroll-margin-top: 76px;
+}
+.about-sec {
+  padding-bottom: 18px;
+  margin-bottom: 14px;
+}
+.about-sec p {
+  margin: 0 0 13px;
+  font-size: 15.4px;
+  color: #2B3036;
+}
+.about-sec p:last-child { margin-bottom: 0; }
+
+.sec-title {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 21px;
+  font-weight: 700;
+  color: #22262A;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sec-icon { font-size: 19px; line-height: 1; }
+
+/* News & Bullet Lists */
+.news-list, .bullet-list, .plain-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.news-list li, .bullet-list li, .plain-list li {
+  margin-bottom: 8px;
+  color: #2B3036;
+}
+.news-list li:last-child, .bullet-list li:last-child, .plain-list li:last-child {
+  margin-bottom: 0;
+}
+.date {
+  font-style: italic;
+  font-weight: 500;
+  color: #495057;
+  margin-right: 4px;
+}
+.muted { color: var(--ink-3); }
+
+/* Paper / Project Rows (Signature Academic Thumbnail + Description) */
+.paper-row {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 16px 0 22px;
+  border-bottom: 1px solid #F1F3F5;
+}
+.paper-row:first-of-type { padding-top: 6px; }
+.paper-row:last-of-type { border-bottom: 0; padding-bottom: 12px; }
+
+.paper-thumb {
+  position: relative;
+  display: block;
+  background: #FFFFFF;
+  border: 1px solid #E5E9EE;
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+  text-decoration: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.paper-thumb:hover {
+  border-color: var(--link);
+  box-shadow: 0 6px 18px rgba(34, 75, 141, 0.10);
+  transform: translateY(-1px);
+}
+.paper-thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+.thumb-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  background: var(--badge);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.thumb-badge.alt { background: var(--badge-alt); }
+
+.paper-title {
+  margin: 0 0 6px;
+  font-size: 16.8px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+.paper-title a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: rgba(34, 75, 141, 0.42);
+}
+.paper-title a:hover { color: var(--link-hover); }
+
+.paper-authors {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+.paper-venue {
+  font-style: italic;
+  color: var(--ink-3);
+  font-size: 13.4px;
+}
+
+.paper-desc {
+  margin: 0;
+  font-size: 14.3px;
+  line-height: 1.65;
+  color: #343A40;
+}
+.inline-link {
+  font-weight: 600;
+  margin-right: 4px;
+}
+.link-dot {
+  color: var(--ink-3);
+  margin-right: 4px;
+}
+
+/* Sub-list for Earlier Exploration & Publication */
+.sub-list {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.sub-heading {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.plain-list { font-size: 14.2px; }
+
+/* Footer */
+.foot {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.8px;
+  color: #868E96;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .page-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 24px;
+  }
+  .sidebar {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .avatar-wrap { width: 124px; height: 124px; }
+  .nav-links { display: none; }
+}
+@media (max-width: 660px) {
+  .topnav-inner, .page-wrap { width: calc(100% - 28px); }
+  .paper-row { grid-template-columns: 1fr; gap: 14px; }
+}
