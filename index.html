@@ -21,7 +21,7 @@
         <a href="#news" data-i18n="nav_news">News</a>
         <a href="#work" data-i18n="nav_work">Selected Work</a>
         <a href="#honors" data-i18n="nav_honors">Honors and Awards</a>
-        <a href="#educations" data-i18n="nav_edu">Educations</a>
+        <a href="#education" data-i18n="nav_edu">Education</a>
       </nav>
       <button class="lang-switch" id="lang-btn" type="button" aria-label="Switch language">中文</button>
     </div>
@@ -82,7 +82,7 @@
         <ul class="news-list">
           <li>
             <span class="date">2026.12:</span>
-            <span data-i18n="news_1">Released <a href="https://github.com/Fistre/dreamer4-pusht" target="_blank" rel="noopener">dreamer4-pusht</a> — a visual world model &amp; offline value-bootstrapped PPO codebase on PushT.</span>
+            <span data-i18n="news_1">Released <a href="https://github.com/Fistre/dreamer4-pusht" target="_blank" rel="noopener">dreamer4-pusht</a> and <a href="https://github.com/Fistre/pusht-world-model" target="_blank" rel="noopener">pusht-world-model</a> — PushT visual world model, offline value-bootstrapped PPO, and long-horizon rollout distillation.</span>
           </li>
           <li>
             <span class="date">2026.11:</span>
@@ -133,7 +133,7 @@
           <div class="paper-info">
             <h3 class="paper-title">
               <a href="https://github.com/Fistre/dreamer4-pusht" target="_blank" rel="noopener">
-                Dreamer 4-Style Visual World Model &amp; Offline RL on PushT
+                Dreamer 4-Style Visual World Model, Offline RL &amp; Long-Horizon Rollout Distillation
               </a>
             </h3>
             <p class="paper-authors">
@@ -141,11 +141,13 @@
               <span class="paper-venue" data-i18n="d4_venue">Independent Project</span>
             </p>
             <p class="paper-desc">
-              <a class="inline-link" href="https://github.com/Fistre/dreamer4-pusht" target="_blank" rel="noopener">Code</a>
+              <a class="inline-link" href="https://github.com/Fistre/dreamer4-pusht" target="_blank" rel="noopener" data-i18n="d4_link_rl">RL Code</a>
               <span class="link-dot">·</span>
-              <a class="inline-link" href="https://modelscope.cn/models/fistre/dreamer4-pusht" target="_blank" rel="noopener">Weights</a>
+              <a class="inline-link" href="https://github.com/Fistre/pusht-world-model" target="_blank" rel="noopener" data-i18n="d4_link_wm">Distillation Code</a>
+              <span class="link-dot">·</span>
+              <a class="inline-link" href="https://modelscope.cn/models/fistre/dreamer4-pusht" target="_blank" rel="noopener" data-i18n="d4_link_weights">Weights</a>
               <span data-i18n="d4_desc">
-                Trains an action-conditioned Flow Matching DiT world model in frozen VAE latent space on zero-demo offline trajectories and distills it to 1-step rollouts via DMD2. Under zero online simulator interaction, short-horizon PPO (H=4–16) with window-boundary Value Bootstrapping and GAE reaches 80% success (&gt;3× BC, outperforming offline CQL and no-bootstrap baselines).
+                Trains an action-conditioned Flow Matching DiT world model in frozen VAE latent space on zero-demo offline trajectories and distills it to 1-step rollouts via DMD2. Fine-tuning short-horizon PPO (H=4–16) from an imitation-learning initialization inside the frozen world model—with zero online simulator interaction and window-boundary Value Bootstrapping + GAE—reaches 80% success (3× the imitation-learning starting point, outperforming offline CQL and no-bootstrap baselines). Further introduces gradient-capped clean-frame Flow Matching anchoring on a decoupled context encoder, outperforming SGF+ on 32- and 64-step open-loop autoregressive rollouts.
               </span>
             </p>
           </div>
@@ -175,9 +177,9 @@
         </ul>
       </section>
 
-      <!-- Educations -->
-      <section class="sec" id="educations">
-        <h2 class="sec-title"><span class="sec-icon" aria-hidden="true">🎓</span><span data-i18n="edu_title">Educations</span></h2>
+      <!-- Education -->
+      <section class="sec" id="education">
+        <h2 class="sec-title"><span class="sec-icon" aria-hidden="true">🎓</span><span data-i18n="edu_title">Education</span></h2>
         <ul class="bullet-list">
           <li>
             <span class="date">2025.09 – 2028.06 (Expected):</span>
